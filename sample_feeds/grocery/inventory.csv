@@ -1,0 +1,3 @@
+sku,product_name,price,stock,unit,barcode
+MILK001,Milk,65,100,1L,08901234567890
+RICE001,Rice,350,30,5kg,08901234567891

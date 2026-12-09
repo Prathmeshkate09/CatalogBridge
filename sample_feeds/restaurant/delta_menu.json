@@ -1,0 +1,42 @@
+{
+  "restaurant_id": "REST001",
+  "currency": "INR",
+  "categories": [
+    {
+      "category_name": "Lunch",
+      "items": [
+        {
+          "item_id": "P001",
+          "item_name": "Margherita Pizza",
+          "selling_price": 250,
+          "available": false,
+          "preparation_time": 20,
+          "dietary_tags": [
+            "vegetarian"
+          ],
+          "modifier_groups": [
+            {
+              "group_name": "Size",
+              "min_select": 1,
+              "max_select": 1,
+              "options": [
+                {
+                  "name": "Small",
+                  "price": 0
+                },
+                {
+                  "name": "Large",
+                  "price": 100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "P002",
+          "operation": "delete"
+        }
+      ]
+    }
+  ]
+}

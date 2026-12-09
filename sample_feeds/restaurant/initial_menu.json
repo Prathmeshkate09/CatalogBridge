@@ -1,0 +1,48 @@
+{
+  "restaurant_id": "REST001",
+  "currency": "INR",
+  "categories": [
+    {
+      "category_name": "Lunch",
+      "items": [
+        {
+          "item_id": "P001",
+          "item_name": "Margherita Pizza",
+          "selling_price": 250,
+          "available": true,
+          "preparation_time": 20,
+          "dietary_tags": [
+            "vegetarian"
+          ],
+          "modifier_groups": [
+            {
+              "group_name": "Size",
+              "min_select": 1,
+              "max_select": 1,
+              "options": [
+                {
+                  "name": "Small",
+                  "price": 0
+                },
+                {
+                  "name": "Large",
+                  "price": 100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "item_id": "P002",
+          "item_name": "Coffee",
+          "selling_price": 100
+        },
+        {
+          "item_id": "P003",
+          "item_name": "Sandwich",
+          "selling_price": 120
+        }
+      ]
+    }
+  ]
+}

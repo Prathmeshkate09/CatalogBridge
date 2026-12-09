@@ -1,0 +1,21 @@
+{
+  "merchant_id": "PHAR001",
+  "items": [
+    {
+      "sku": "MED001",
+      "product_name": "Medicine B",
+      "price": 120,
+      "stock": 40,
+      "unit": "1pc",
+      "rx_required": true
+    },
+    {
+      "sku": "SOAP001",
+      "product_name": "Soap",
+      "price": 45,
+      "stock": 25,
+      "unit": "100g",
+      "rx_required": false
+    }
+  ]
+}

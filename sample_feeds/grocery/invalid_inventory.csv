@@ -1,0 +1,6 @@
+sku,product_name,price,stock,unit,barcode
+MILK001,Milk,-65,100,1L,08901234567890
+RICE001,Rice,350,-1,5kg,08901234567891
+A,Apple,5,1,1pc,001
+A,Pear,6,2,1pc,002
+B,Banana,6,20,1pc,003

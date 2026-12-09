@@ -1,0 +1,42 @@
+name: catalogbridge
+x-db: &postgres
+  image: postgres:17-alpine
+  environment: &env
+    POSTGRES_USER: bridge
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/init_env.py}
+    POSTGRES_DB: catalogbridge
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U bridge -d $$POSTGRES_DB"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+services:
+  db:
+    <<: *postgres
+    ports: ["127.0.0.1:${DB_PORT:-5432}:5432"]
+    volumes: ["data:/var/lib/postgresql/data"]
+  test-db:
+    <<: *postgres
+    profiles: ["test"]
+    environment:
+      <<: *env
+      POSTGRES_DB: catalogbridge_test
+    ports: ["127.0.0.1:${TEST_DB_PORT:-55432}:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+    ports: ["127.0.0.1:8107:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready',timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+volumes:
+  data:
